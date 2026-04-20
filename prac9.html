@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Manager</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        input { padding: 8px; margin: 5px; width: 150px; }
+        button { padding: 8px 15px; cursor: pointer; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        tr:hover { background-color: #f5f5f5; }
+    </style>
+</head>
+<body>
+    <h1>Student Manager</h1>
+    <div>
+        <input type="text" id="name" placeholder="Name">
+        <input type="text" id="email" placeholder="Email">
+        <input type="text" id="rollno" placeholder="Roll No">
+        <button onclick="addStudent()">Add</button>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Roll No</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+    </table>
+
+    <script>
+        function addStudent() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const rollno = document.getElementById('rollno').value;
+            
+            if (!name || !email || !rollno) { alert('Fill all fields'); return; }
+            
+            let students = JSON.parse(localStorage.getItem('students')) || [];
+            const id = Date.now();
+            students.push({id, name, email, rollno});
+            localStorage.setItem('students', JSON.stringify(students));
+            
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('rollno').value = '';
+            display();
+        }
+
+        function deleteStudent(id) {
+            let students = JSON.parse(localStorage.getItem('students')) || [];
+            students = students.filter(s => s.id !== id);
+            localStorage.setItem('students', JSON.stringify(students));
+            display();
+        }
+
+        function display() {
+            let students = JSON.parse(localStorage.getItem('students')) || [];
+            let html = '';
+            students.forEach(s => {
+                html += `<tr>
+                    <td>${s.id}</td>
+                    <td>${s.name}</td>
+                    <td>${s.email}</td>
+                    <td>${s.rollno}</td>
+                    <td><button onclick="deleteStudent(${s.id})">Delete</button></td>
+                </tr>`;
+            });
+            document.getElementById('tbody').innerHTML = html;
+        }
+        
+        display();
+    </script>
+</body>
+</html>

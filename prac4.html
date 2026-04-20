@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Layout</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        main {
+            display: flex;
+            min-height: calc(100vh - 140px);
+        }
+        aside {
+            background-color: #f4f4f4;
+            padding: 20px;
+            width: 30%;
+        }
+        article {
+            padding: 20px;
+            flex: 1;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        @media (max-width: 768px) {
+            main {
+                flex-direction: column;
+            }
+            aside {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Responsive Website</h1>
+    </header>
+    <main>
+        <aside>
+            <h2>Sidebar</h2>
+            <ul>
+                <li>Menu Item 1</li>
+                <li>Menu Item 2</li>
+                <li>Menu Item 3</li>
+            </ul>
+        </aside>
+        <article>
+            <h2>Main Content</h2>
+            <p>This is the main content area. It uses Flexbox for layout and is responsive.</p>
+            <p>On desktop, the sidebar is on the left. On mobile, it stacks below.</p>
+        </article>
+    </main>
+    <footer>
+        <p>&copy; 2024 Responsive Layout</p>
+    </footer>
+</body>
+</html>

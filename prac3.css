@@ -1,0 +1,28 @@
+/* External CSS - prac3.css */
+
+/* Styling for the form in the contact section */
+form {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Additional styling for headings */
+h2 {
+    color: #333;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .section {
+        margin: 10px;
+        padding: 15px;
+    }
+}

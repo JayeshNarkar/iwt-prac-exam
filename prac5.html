@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Content</title>
+</head>
+<body>
+    <h1>Dynamic Webpage</h1>
+    <div id="content">
+        <p>This is the original content.</p>
+    </div>
+    <button id="changeBtn">Change Content</button>
+    <button id="addBtn">Add Element</button>
+
+    <script>
+        document.getElementById('changeBtn').addEventListener('click', function() {
+            document.getElementById('content').innerHTML = '<p>The content has been changed!</p>';
+        });
+
+        document.getElementById('addBtn').addEventListener('click', function() {
+            const newPara = document.createElement('p');
+            newPara.textContent = 'A new paragraph has been added!';
+            document.getElementById('content').appendChild(newPara);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Styled Website Example</title>
+    <link rel="stylesheet" href="prac3.css">
+    <style>
+        /* Internal CSS */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .section {
+            padding: 20px;
+            margin: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Our Styled Website</h1>
+    </header>
+
+    <section class="section">
+        <h2>About Us</h2>
+        <p>This section uses internal CSS for styling.</p>
+    </section>
+
+    <section class="section" style="border: 2px solid #007bff; /* Inline CSS */">
+        <h2>Services</h2>
+        <p style="color: #007bff; font-weight: bold;">This section demonstrates inline CSS with a blue border and styled text.</p>
+        <ul>
+            <li style="color: green;">Web Design</li>
+            <li style="color: green;">Development</li>
+            <li style="color: green;">Consulting</li>
+        </ul>
+    </section>
+</body>
+</html>
